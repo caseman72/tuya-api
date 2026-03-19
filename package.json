@@ -1,6 +1,6 @@
 {
   "name": "@caseman72/tuya-api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Simple Tuya API client for local LAN control of smart climate devices",
   "main": "index.js",
   "type": "module",
