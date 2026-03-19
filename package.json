@@ -1,0 +1,41 @@
+{
+  "name": "@caseman72/tuya-api",
+  "version": "1.0.0",
+  "description": "Simple Tuya API client for local LAN control of smart climate devices",
+  "main": "index.js",
+  "type": "module",
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "README.md",
+    ".tuya-devices.example.json"
+  ],
+  "scripts": {
+    "scan": "node lib/scan.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "keywords": [
+    "tuya",
+    "api",
+    "smart-home",
+    "iot",
+    "climate",
+    "mini-split",
+    "home-automation",
+    "turbro"
+  ],
+  "author": "Casey Manion <casey@manion.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caseman72/tuya-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/caseman72/tuya-api/issues"
+  },
+  "homepage": "https://github.com/caseman72/tuya-api#readme",
+  "dependencies": {
+    "tuyapi": "^7.7.1"
+  }
+}

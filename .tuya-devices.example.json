@@ -1,0 +1,9 @@
+[
+  {
+    "id": "DEVICE_ID",
+    "name": "Living Room Mini-Split",
+    "key": "LOCAL_KEY",
+    "ip": "192.168.1.100",
+    "version": "3.4"
+  }
+]
