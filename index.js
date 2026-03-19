@@ -66,7 +66,29 @@ class Tuya {
   async setMode(idOrName, mode) {
     const device = this.getDevice(idOrName);
     if (!device) throw new Error(`Device not found: ${idOrName}`);
-    return setMode(device, mode);
+
+    const result = await setMode(device, mode);
+
+    // Sync mode to all other devices in the same mode_group
+    if (device.mode_group) {
+      const grouped = this._devices.filter(d =>
+        d.mode_group === device.mode_group && d.id !== device.id
+      );
+      const synced = [];
+      for (const peer of grouped) {
+        try {
+          await setMode(peer, mode);
+          synced.push(peer.name);
+        } catch (err) {
+          console.error(`[tuya-api] Failed to sync mode to ${peer.name}:`, err.message);
+        }
+      }
+      if (synced.length > 0) {
+        result.synced = synced;
+      }
+    }
+
+    return result;
   }
 
   async setFanSpeed(idOrName, speed) {
